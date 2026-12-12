@@ -6,7 +6,7 @@ For someone who already runs that service and wants the record, not a new server
 
 **Status: No public status recorded yet.** The claims registry has no Helix stage.
 
-On the default branch `9327b96aa71f9b757bcb52dd4a554aa2faa0ddb3`, this repository contains versioned GA4GH DRS 1.4.0 technical verification with declared partial coverage, a persisted `helix-verification-v1` report, `helix inspect`, and optional `helix differential`. DRS 1.4.0 is SUPPORTED for that technical verification. SUPPORTED is not a VERIFIED claim. WES 1.1.0 is AVAILABLE and is not a published Supported standard. Authorization verification is deferred. Default `helix verify` without `--standard` and `--version` stays unversioned. The source of that support line is `src/standards/support.rs` and [docs/STANDARDS_REGISTRY.md](docs/STANDARDS_REGISTRY.md).
+On the default branch `c6ca1a6c3cb081b8c8125ed3394f28c5a2707f4f`, this repository contains versioned GA4GH DRS 1.4.0 technical verification with declared partial coverage, a persisted `helix-verification-v1` report, `helix inspect`, and optional `helix differential`. DRS 1.4.0 is SUPPORTED for that technical verification. SUPPORTED is not a VERIFIED claim. WES 1.1.0 is AVAILABLE and is not a published Supported standard. Authorization verification is deferred. Default `helix verify` without `--standard` and `--version` stays unversioned. The source of that support line is `src/standards/support.rs` and [docs/STANDARDS_REGISTRY.md](docs/STANDARDS_REGISTRY.md).
 
 [![CI](https://github.com/SynapticFour/Helix/actions/workflows/ci.yml/badge.svg)](https://github.com/SynapticFour/Helix/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)

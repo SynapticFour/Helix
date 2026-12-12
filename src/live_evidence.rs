@@ -13,11 +13,15 @@ use crate::target::TargetKind;
 
 /// B11/B12 pinned DRS 1.4.0 identities. If any computed value differs, B12 is
 /// blocked: do not silently regenerate.
-pub const PINNED_HELIXTEST_SHA: &str = "1c043963b69354ea87c330f9d1057869aed96321";
+///
+/// Binding, execution, and coverage include the executed checker id, so they
+/// moved with `HELIXTEST_CHECKER_SOURCE_SHA256`. Pack, schema, catalog, and
+/// the release commit did not. A September 2026 live JSON file is not these values.
+pub const PINNED_HELIXTEST_SHA: &str = "66ee211dcc601d8db62eef5e6e1c2986892700b5";
 pub const PINNED_CHECKER_SOURCE_SHA256: &str =
-    "18bf4a445ac5cf7ae9a45a331834dc13da3a21528f5b29eb1a72bddfbc42a05a";
+    "60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51";
 pub const PINNED_CHECKER_ID: &str =
-    "helixtest-drs:18bf4a445ac5cf7ae9a45a331834dc13da3a21528f5b29eb1a72bddfbc42a05a";
+    "helixtest-drs:60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51";
 pub const PINNED_RELEASE_COMMIT: &str = "36145d389e0a454428d1dac5c4a30870995fdd7c";
 pub const PINNED_PACK_INTEGRITY_SHA256: &str =
     "c3836145e57a62350704e3a67868b80422c54eaca592c33f80fd6b565ac3fc89";
@@ -26,13 +30,13 @@ pub const PINNED_SCHEMA_DOCUMENT_SHA256: &str =
 pub const PINNED_SCHEMA_COMPONENT_SHA256: &str =
     "b27ef7640eb43fbd20dd1a4a3b6044a1a7d966f92a252ebcbd88959b1a373003";
 pub const PINNED_BINDING_ID: &str =
-    "72da037c4ce2383f116bf195507fe1b45c60d6917acf5a87c6e5bba7043c69e2";
+    "daf220f2cf6c9c7af2ee2e0161f428752cb78d073f06dc3bc18e155930685e66";
 pub const PINNED_CATALOG_ID: &str =
     "03ce38f690ed679ff967e636bb037e0ed4ebe42f2cbde62766921ad7eae96ac1";
 pub const PINNED_COVERAGE_ID: &str =
-    "082f63c9eec7472a66f8121a66e28ffb7f68680791f7bb5ea5ef47441d18f08c";
+    "8624c57be64227fb2d313c11678546ed86f395e403f3323a9cc216e1e97b2810";
 pub const PINNED_EXECUTION_ID: &str =
-    "ee00e1a49e6b3f7d47314bde77738faf4b6cec4d3325dfe56d139809ea97037e";
+    "b33ad48b93a2d2b27d349e38c0245a7eee2b492fb5e8125c986c737b607c589b";
 
 pub const STARTER_KIT_TARGET_ID: &str = "ga4gh-starter-kit-drs-0.3.2";
 pub const BENTO_TARGET_ID: &str = "bento-drs-0.21.5";
