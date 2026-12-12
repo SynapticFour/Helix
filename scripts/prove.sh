@@ -120,7 +120,7 @@ grep -q "compatibility change" docs/TEST_IDENTITY.md
 grep -q "HLX-DRS-005" docs/TEST_IDENTITY.md
 grep -q "DRS invalid object id returns 404" docs/TEST_IDENTITY.md
 grep -q "pub const SPECS" src/identity.rs
-grep -q "HELIXTEST_SHA=66ee211dcc601d8db62eef5e6e1c2986892700b5" VERSIONS.lock
+grep -q "HELIXTEST_SHA=ebf721fc5b792bff37c77a7696c05632675701fb" VERSIONS.lock
 grep -q "HELIXTEST_CHECKER_SOURCE_SHA256=60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51" VERSIONS.lock
 grep -q "helix-drs-checker-v2" docs/CHECKER_PROVENANCE.md
 grep -q "pub fn executed_checker_id" src/checker.rs
@@ -209,7 +209,9 @@ grep -F -q "It does not add the \`crypt4gh\` crate" docs/CRYPT4GH.md
 grep -q "fn run_crypt4gh_cases" src/security/crypt4gh_header.rs
 grep -q "HLX-AUTH-053" src/identity.rs
 grep -q "HLX-AUTH-054" src/identity.rs
-if grep -E '^crypt4gh\s*=' Cargo.toml; then
+# A direct dependency would compile the secret-key crate into Helix itself.
+# The patch line only redirects the HelixTest dependency off crates.io crypt4gh 0.4.1.
+if grep -E '^crypt4gh\s*=' Cargo.toml | grep -v 'path = "../HelixTest/third_party/crypt4gh"'; then
   echo "Helix must not depend on the crypt4gh crate (secret-key path stays in HelixTest)" >&2
   exit 1
 fi
