@@ -57,4 +57,4 @@ path = "examples/verify_drs_140.rs"
 # HelixTest's own patch does not apply when this workspace is the root, so
 # this pins the same shared Crypt4GH revision as HelixTest and Ferrum.
 # crates.io crypt4gh 0.4.1 depends on rust-crypto. Allowed in deny.toml.
-crypt4gh = { git = "https://github.com/SynapticFour/crypt4gh-rs", rev = "8a0c712053ba2bc09ed5320d6f88bcbab39dbc29" }
+crypt4gh = { git = "https://github.com/SynapticFour/crypt4gh-rs", rev = "f0abd8b2dc2a02bca56dedb2124cedaeceb3db85" }
