@@ -52,3 +52,8 @@ path = "examples/verify_fixture.rs"
 [[example]]
 name = "verify-drs-140"
 path = "examples/verify_drs_140.rs"
+
+[patch.crates-io]
+# HelixTest's own patch does not apply when this workspace is the root.
+# The fork replaces crates.io crypt4gh 0.4.1, which depends on rust-crypto.
+crypt4gh = { path = "../HelixTest/third_party/crypt4gh" }

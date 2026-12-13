@@ -10,13 +10,7 @@ exclude-unpublished = true
 [advisories]
 yanked       = "warn"
 unmaintained = "workspace"
-ignore       = [
-    # prove.sh rejects a `crypt4gh =` dependency line. The secret-key crate stays
-    # on the pinned HelixTest path, which still resolves crates.io crypt4gh 0.4.1.
-    { id = "RUSTSEC-2022-0011", reason = "rust-crypto 0.2.36 via crates.io crypt4gh 0.4.1 from the pinned HelixTest path. prove.sh rejects a crypt4gh dependency line in this repo." },
-    { id = "RUSTSEC-2022-0004", reason = "rustc-serialize 0.3.25 via rust-crypto 0.2.36 via crates.io crypt4gh 0.4.1 from the pinned HelixTest path. prove.sh rejects a crypt4gh dependency line in this repo." },
-    { id = "RUSTSEC-2020-0071", reason = "time 0.1.45 via rust-crypto 0.2.36 via crates.io crypt4gh 0.4.1 from the pinned HelixTest path. Patched in time >=0.2.23, which this dependency line does not use." },
-]
+ignore       = []
 
 [licenses]
 version              = 2
@@ -41,13 +35,6 @@ ignore = true
 name          = "ring"
 expression    = "ISC AND MIT AND OpenSSL"
 license-files = [{ path = "LICENSE", hash = 0xbd0eed23 }]
-
-# No license field; Fuchsia project uses BSD-3-Clause. Pulled by rust-crypto via crypt4gh.
-[[licenses.clarify]]
-name       = "fuchsia-cprng"
-version    = "0.1.1"
-expression = "BSD-3-Clause"
-license-files = [{ path = "LICENSE", hash = 0xf04ece33 }]
 
 [bans]
 multiple-versions = "warn"
