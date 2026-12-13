@@ -20,7 +20,7 @@
 HELIXTEST_REF=v0.1.3
 HELIXTEST_TAG=v0.1.3
 # Exact HelixTest git commit (clean tree). Not proof of compiled bytes.
-HELIXTEST_SHA=5d923f050614bd4d02d782c1c1451ed36acb96bd
+HELIXTEST_SHA=90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a
 # SHA-256 of helix-drs-checker-v2 manifest of sources Cargo compiles.
 # http.rs and util.rs differ from 1c043963b69354ea87c330f9d1057869aed96321
 # (optional TEST_BEARER, profile lookup beside the binary). Not the

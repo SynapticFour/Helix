@@ -106,7 +106,7 @@ fn p2_t1_fresh_operator_discovers_supported_workflow() {
     assert!(ver.contains(env!("CARGO_PKG_VERSION")), "{ver}");
     assert!(ver.contains("HelixTest lineage: v0.1.3"), "{ver}");
     assert!(
-        ver.contains("HelixTest source: 5d923f050614bd4d02d782c1c1451ed36acb96bd"),
+        ver.contains("HelixTest source: 90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a"),
         "{ver}"
     );
     assert!(

@@ -120,7 +120,7 @@ grep -q "compatibility change" docs/TEST_IDENTITY.md
 grep -q "HLX-DRS-005" docs/TEST_IDENTITY.md
 grep -q "DRS invalid object id returns 404" docs/TEST_IDENTITY.md
 grep -q "pub const SPECS" src/identity.rs
-grep -q "HELIXTEST_SHA=5d923f050614bd4d02d782c1c1451ed36acb96bd" VERSIONS.lock
+grep -q "HELIXTEST_SHA=90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a" VERSIONS.lock
 grep -q "HELIXTEST_CHECKER_SOURCE_SHA256=60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51" VERSIONS.lock
 grep -q "helix-drs-checker-v2" docs/CHECKER_PROVENANCE.md
 grep -q "pub fn executed_checker_id" src/checker.rs
