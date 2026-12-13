@@ -17,7 +17,7 @@ use crate::target::TargetKind;
 /// Binding, execution, and coverage include the executed checker id, so they
 /// moved with `HELIXTEST_CHECKER_SOURCE_SHA256`. Pack, schema, catalog, and
 /// the release commit did not. A September 2026 live JSON file is not these values.
-pub const PINNED_HELIXTEST_SHA: &str = "ebf721fc5b792bff37c77a7696c05632675701fb";
+pub const PINNED_HELIXTEST_SHA: &str = "90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a";
 pub const PINNED_CHECKER_SOURCE_SHA256: &str =
     "60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51";
 pub const PINNED_CHECKER_ID: &str =

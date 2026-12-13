@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **crypt4gh from the shared repository.** The `[patch.crates-io]` entry pins [SynapticFour/crypt4gh-rs](https://github.com/SynapticFour/crypt4gh-rs) (the revision Ferrum and HelixTest pin) instead of `../HelixTest/third_party/crypt4gh`, which HelixTest removed. `deny.toml` allows that repository. Helix still has no direct `crypt4gh` dependency; `scripts/prove.sh` now also fails if the line appears outside `[patch.crates-io]`. `HELIXTEST_SHA` moves to `90c8a1c`, the HelixTest `main` commit that makes this change (HelixTest #49). `HELIXTEST_CHECKER_SOURCE_SHA256` and the binding, execution and coverage ids are unchanged: the checker source list does not include Crypt4GH code.
+
 Documentation / version-provenance cleanup on this productization branch (not a merge, not a tag, not a claim that `origin/main` already contains DRS 1.4.0):
 
 - `helix --version` prints HelixTest **lineage** (`v0.1.3`) separately from the exact source SHA (`HELIXTEST_SHA`) and checker id. The SHA is unchanged (`1baddfd3d75f01dc7c149074a785616fa014c725`). Tag `v0.1.3` is not the compile commit.
