@@ -9,6 +9,8 @@ use helix::http_safety::HTTP_REQUEST_TIMEOUT_SECS;
 use helix::model::VerificationStatus;
 use helix::report::verify_json;
 use helix::verify::VerifyOutcome;
+use wiremock::matchers::{method, path, path_regex};
+use wiremock::{Mock, MockServer, ResponseTemplate};
 
 mod support;
 
@@ -18,6 +20,8 @@ use support::mock_adversarial::{
     start_malformed_service_info, start_redirect, start_slow_response, start_unexpected_status,
     ADVERSARIAL_JWT, ADVERSARIAL_USERINFO, SLOW_DELAY,
 };
+
+use support::mock_ga4gh_drs::start_mock_ga4gh_drs;
 
 fn assert_no_leaks(text: &str, case: &str) {
     assert!(
@@ -147,6 +151,46 @@ async fn redirect_is_not_followed_and_not_a_pass() {
         "302 must not become DETECTED"
     );
     assert_eq!(outcome.run.summary.passed, 0);
+}
+
+/// The target answers discovery itself and then sends every check to a flawless server. What that
+/// one answers says nothing about the target.
+#[tokio::test]
+async fn a_target_cannot_borrow_the_results_of_another_server() {
+    let good = start_mock_ga4gh_drs().await;
+    let target = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/ga4gh/drs/v1/objects/test-object-1"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
+            "id": "test-object-1"
+        })))
+        .up_to_n_times(1)
+        .with_priority(1)
+        .mount(&target)
+        .await;
+    let origin = good.server.uri();
+    Mock::given(method("GET"))
+        .and(path_regex("^/ga4gh/drs/v1/objects/"))
+        .respond_with(move |r: &wiremock::Request| {
+            ResponseTemplate::new(302).insert_header(
+                "Location",
+                format!(
+                    "{origin}{}",
+                    r.url.path().trim_start_matches("/ga4gh/drs/v1")
+                )
+                .as_str(),
+            )
+        })
+        .mount(&target)
+        .await;
+
+    let outcome = helix::verify::verify(&target.uri()).await.expect("verify");
+    let passed: Vec<_> = statuses(&outcome)
+        .into_iter()
+        .filter(|(_, status)| *status == VerificationStatus::Pass)
+        .collect();
+    assert!(passed.is_empty(), "{passed:?}");
+    assert!(!outcome.is_success());
 }
 
 #[tokio::test]

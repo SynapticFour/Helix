@@ -106,12 +106,12 @@ fn p2_t1_fresh_operator_discovers_supported_workflow() {
     assert!(ver.contains(env!("CARGO_PKG_VERSION")), "{ver}");
     assert!(ver.contains("HelixTest lineage: v0.1.3"), "{ver}");
     assert!(
-        ver.contains("HelixTest source: 90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a"),
+        ver.contains("HelixTest source: f9659b62b2b063fb75d1797452b0532f9234e6a4"),
         "{ver}"
     );
     assert!(
         ver.contains(
-            "Checker: helixtest-drs:60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51"
+            "Checker: helixtest-drs:d77197df464829b0df634cfde5bb596b05030575ef4791fd3fe739d5c6699095"
         ),
         "{ver}"
     );

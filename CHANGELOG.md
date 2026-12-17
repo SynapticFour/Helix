@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-- **crypt4gh from the shared repository.** The `[patch.crates-io]` entry pins [SynapticFour/crypt4gh-rs](https://github.com/SynapticFour/crypt4gh-rs) (the revision Ferrum and HelixTest pin) instead of `../HelixTest/third_party/crypt4gh`, which HelixTest removed. `deny.toml` allows that repository. Helix still has no direct `crypt4gh` dependency; `scripts/prove.sh` now also fails if the line appears outside `[patch.crates-io]`. `HELIXTEST_SHA` moves to `90c8a1c`, the HelixTest `main` commit that makes this change (HelixTest #49). `HELIXTEST_CHECKER_SOURCE_SHA256` and the binding, execution and coverage ids are unchanged: the checker source list does not include Crypt4GH code.
+- **`helix security` no longer succeeds when it checked nothing.** Without the test secret the five token cases are skipped. The command then exited 0, because the Crypt4GH layout cases pass on built-in files. Now it exits 1 and says so, like `helix verify`.
+- **Verify requests stay on the target, and answers are limited** (HelixTest #64). A target could send every check on to a flawless server and get all five DRS checks as PASS, have Helix request internal addresses, or fill its memory with an endless answer. `HELIXTEST_SHA` moves to that commit. The DRS checker sources changed, so `HELIXTEST_CHECKER_SOURCE_SHA256` and the binding, execution and coverage ids move with them; pack, schema, catalog and release commit do not. Evidence files written before keep their old ids.
+- **No `crypt4gh` in the build.** HelixTest v0.2.0 handed its re-wrap check to Ferrum. The patch, the allowed Git source and the bump workflow with write access are gone. `make prove` fails if the crate comes back.
+- **`cargo deny` runs in CI**, and Dependency Review can fail a PR. First result: `webpki-roots`, `rustls-webpki` and `tokio` updated (RUSTSEC-2026-0381, -0382, -0386).
 
 Documentation / version-provenance cleanup on this productization branch (not a merge, not a tag, not a claim that `origin/main` already contains DRS 1.4.0):
 

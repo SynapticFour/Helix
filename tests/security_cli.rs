@@ -123,3 +123,22 @@ async fn helix_security_detects_broken_mock_that_ignores_expiry() {
         .stdout(predicate::str::contains("eyJ").not())
         .stdout(predicate::str::contains("Authorization: Bearer").not());
 }
+
+/// Outside a Helix checkout there is no dummy secret. The Crypt4GH layout cases still pass, on
+/// built-in files, but nothing about the target was checked.
+#[tokio::test]
+async fn helix_security_without_a_secret_is_not_a_success() {
+    let server = start_mock(VerifierPolicy::fail_closed()).await;
+    let elsewhere = tempfile::tempdir().unwrap();
+
+    Command::cargo_bin("helix")
+        .unwrap()
+        .current_dir(elsewhere.path())
+        .env_remove("HELIX_HMAC_SECRET")
+        .args(["security", &server.uri()])
+        .assert()
+        .code(1)
+        .stdout(predicate::str::contains("SKIP").count(6))
+        .stdout(predicate::str::contains("FAIL").not())
+        .stderr(predicate::str::contains("This is not a pass"));
+}

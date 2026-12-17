@@ -17,11 +17,11 @@ use crate::target::TargetKind;
 /// Binding, execution, and coverage include the executed checker id, so they
 /// moved with `HELIXTEST_CHECKER_SOURCE_SHA256`. Pack, schema, catalog, and
 /// the release commit did not. A September 2026 live JSON file is not these values.
-pub const PINNED_HELIXTEST_SHA: &str = "90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a";
+pub const PINNED_HELIXTEST_SHA: &str = "f9659b62b2b063fb75d1797452b0532f9234e6a4";
 pub const PINNED_CHECKER_SOURCE_SHA256: &str =
-    "60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51";
+    "d77197df464829b0df634cfde5bb596b05030575ef4791fd3fe739d5c6699095";
 pub const PINNED_CHECKER_ID: &str =
-    "helixtest-drs:60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51";
+    "helixtest-drs:d77197df464829b0df634cfde5bb596b05030575ef4791fd3fe739d5c6699095";
 pub const PINNED_RELEASE_COMMIT: &str = "36145d389e0a454428d1dac5c4a30870995fdd7c";
 pub const PINNED_PACK_INTEGRITY_SHA256: &str =
     "c3836145e57a62350704e3a67868b80422c54eaca592c33f80fd6b565ac3fc89";
@@ -30,13 +30,13 @@ pub const PINNED_SCHEMA_DOCUMENT_SHA256: &str =
 pub const PINNED_SCHEMA_COMPONENT_SHA256: &str =
     "b27ef7640eb43fbd20dd1a4a3b6044a1a7d966f92a252ebcbd88959b1a373003";
 pub const PINNED_BINDING_ID: &str =
-    "daf220f2cf6c9c7af2ee2e0161f428752cb78d073f06dc3bc18e155930685e66";
+    "27f84f5711fcdc2004c1c34f3fedd88527fd2dfeab562794d73cd9b7f000b0fd";
 pub const PINNED_CATALOG_ID: &str =
     "03ce38f690ed679ff967e636bb037e0ed4ebe42f2cbde62766921ad7eae96ac1";
 pub const PINNED_COVERAGE_ID: &str =
-    "8624c57be64227fb2d313c11678546ed86f395e403f3323a9cc216e1e97b2810";
+    "69295a324c33621594bb7efa1d221e4fb3f14219341141196aecc337f7837c94";
 pub const PINNED_EXECUTION_ID: &str =
-    "b33ad48b93a2d2b27d349e38c0245a7eee2b492fb5e8125c986c737b607c589b";
+    "6ab2ee4b9095cb600ad2672bd121f9da4cb206193ad6866b0a558427c2dadfa8";
 
 pub const STARTER_KIT_TARGET_ID: &str = "ga4gh-starter-kit-drs-0.3.2";
 pub const BENTO_TARGET_ID: &str = "bento-drs-0.21.5";

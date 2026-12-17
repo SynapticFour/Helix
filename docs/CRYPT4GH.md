@@ -1,6 +1,6 @@
 # Crypt4GH protocol behaviour
 
-HelixTest already has local **age** checks and an env-gated Ferrum **Crypt4GH HTTP** path that decrypts with a client secret key (`crypt4gh` crate, `HELIXTEST_FEATURE_CRYPT4GH_REWRAP`). Helix does **not** take that path.
+HelixTest has local **age** checks. The Crypt4GH re-wrap check that decrypts with a client secret key moved from HelixTest to Ferrum (`tools/ferrum-checks`) in HelixTest v0.2.0. Helix does **not** take that path.
 
 This document is the Crypt4GH slice of `helix security`, run **after** the five HTTP Security Behavior Profile cases ([SECURITY_PROFILE.md](SECURITY_PROFILE.md)). It is a **narrow protocol-layout test**. It is not encryption verification.
 
@@ -39,16 +39,16 @@ That is **protocol framing**. It is not X25519, ChaCha20-Poly1305, or a MAC chec
 
 | Out of scope | Where it lives instead |
 |--------------|------------------------|
-| Decrypting header packets or data segments | GA4GH [`crypt4gh`](https://crates.io/crates/crypt4gh) crate (HelixTest env-gated HTTP) |
+| Decrypting header packets or data segments | Ferrum `tools/ferrum-checks` |
 | Proving the payload was encrypted **to** a given public key | Needs the matching **secret** key — Helix will not hold one |
-| DRS rewrap (`X-Crypt4GH-Public-Key`) round-trip | HelixTest `HLX-AUTH-051` placeholder — **not wired**; needs `CRYPT4GH_CLIENT_SECRET_KEY_PATH` |
-| Plain download matches rewrap plaintext | HelixTest `HLX-AUTH-052` placeholder — **not wired** |
+| DRS rewrap (`X-Crypt4GH-Public-Key`) round-trip | Ferrum `tools/ferrum-checks`. `HLX-AUTH-051` stays reserved, **not wired** |
+| Plain download matches rewrap plaintext | Ferrum `tools/ferrum-checks`. `HLX-AUTH-052` stays reserved, **not wired** |
 | Local **age** encrypt/decrypt | HelixTest `crypt4gh-tests` / `run_age_checks` (age is not Crypt4GH) |
 | Key generation, rotation, storage, or a KMS | Nowhere in Helix. `test-fixtures/crypt4gh/dummy-x25519.placeholder` is **not read** |
 | “This stack is secure” / production hardening | Not a Helix claim. Ferrum has no clinical pilot |
 | HELIOS evidence of the encrypt dance | HELIOS (`helios-audit`) |
 
-Helix does not implement Crypt4GH cryptography. It does not add the `crypt4gh` crate. HelixTest already compiles that crate for the secret-key HTTP path; Helix does not call it.
+Helix does not implement Crypt4GH cryptography. It does not add the `crypt4gh` crate, and since HelixTest v0.2.0 the crate is not in the build at all. `make prove` fails if it comes back.
 
 ---
 

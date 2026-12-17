@@ -14,15 +14,16 @@
 # Runnable suite tag (release lineage). Not the git commit Helix compiles.
 # HELIXTEST_SHA below is the HelixTest main commit this build compiles.
 # Do not retarget that SHA to tag v0.1.3: SpecSource / checker_source_v2
-# are absent on the tag commit. Tag v0.1.7 is the latest published tag
-# and is also not this commit. This commit takes crypt4gh from
-# SynapticFour/crypt4gh-rs (2026-12-13).
+# are absent on the tag commit. This commit is
+# later than tag v0.2.2 (2026-12-17): it keeps API checks on the target
+# and limits response bodies.
 HELIXTEST_REF=v0.1.3
 HELIXTEST_TAG=v0.1.3
 # Exact HelixTest git commit (clean tree). Not proof of compiled bytes.
-HELIXTEST_SHA=90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a
+HELIXTEST_SHA=f9659b62b2b063fb75d1797452b0532f9234e6a4
 # SHA-256 of helix-drs-checker-v2 manifest of sources Cargo compiles.
 # http.rs and util.rs differ from 1c043963b69354ea87c330f9d1057869aed96321
-# (optional TEST_BEARER, profile lookup beside the binary). Not the
+# (optional TEST_BEARER, profile lookup beside the binary, redirect and
+# body limits). Not the
 # 2026-09-06 observation 1baddfd3d75f01dc7c149074a785616fa014c725.
-HELIXTEST_CHECKER_SOURCE_SHA256=60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51
+HELIXTEST_CHECKER_SOURCE_SHA256=d77197df464829b0df634cfde5bb596b05030575ef4791fd3fe739d5c6699095

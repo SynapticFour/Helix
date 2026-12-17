@@ -19,9 +19,9 @@ Source: `src/security/profile.rs`, `src/security/http_cases.rs`. Identities: [TE
 | Engine | Helix-owned HTTP. Does **not** import Ferrum or ga4gh-infra. Does **not** wrap HelixTest `auth.rs` (those ids are `HLX-AUTH-001`–`006`) |
 | Secret | Test-only HMAC in `test-fixtures/hmac/shared-secret.txt` (or `HELIX_HMAC_SECRET` / `--hmac-secret-file`). **NICHT FÜR PRODUKTION.** |
 | JSON | HelixTest `OverallReport` (D3). Human text prints the disclaimer above |
-| Exit | 0 if no executed `status: fail`; skip-only HTTP (no secret) is not a fail |
+| Exit | 0 if the five HTTP cases ran and nothing failed. **1** if a case failed, or if the HTTP cases were skipped (no secret) |
 
-Skip is never pass. Missing dummy secret → five HTTP rows **skip**. DRS not discovered → five HTTP rows **fail**.
+Skip is never pass. Missing dummy secret → five HTTP rows **skip**, exit 1. DRS not discovered → five HTTP rows **fail**.
 
 ---
 

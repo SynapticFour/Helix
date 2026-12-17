@@ -120,8 +120,8 @@ grep -q "compatibility change" docs/TEST_IDENTITY.md
 grep -q "HLX-DRS-005" docs/TEST_IDENTITY.md
 grep -q "DRS invalid object id returns 404" docs/TEST_IDENTITY.md
 grep -q "pub const SPECS" src/identity.rs
-grep -q "HELIXTEST_SHA=90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a" VERSIONS.lock
-grep -q "HELIXTEST_CHECKER_SOURCE_SHA256=60745712f953df72e74c1b3d7ebd969dd58fdbb2ded583e547027dcef7360e51" VERSIONS.lock
+grep -q "HELIXTEST_SHA=f9659b62b2b063fb75d1797452b0532f9234e6a4" VERSIONS.lock
+grep -q "HELIXTEST_CHECKER_SOURCE_SHA256=d77197df464829b0df634cfde5bb596b05030575ef4791fd3fe739d5c6699095" VERSIONS.lock
 grep -q "helix-drs-checker-v2" docs/CHECKER_PROVENANCE.md
 grep -q "pub fn executed_checker_id" src/checker.rs
 grep -q "fn discover" src/discover.rs
@@ -209,16 +209,9 @@ grep -F -q "It does not add the \`crypt4gh\` crate" docs/CRYPT4GH.md
 grep -q "fn run_crypt4gh_cases" src/security/crypt4gh_header.rs
 grep -q "HLX-AUTH-053" src/identity.rs
 grep -q "HLX-AUTH-054" src/identity.rs
-# A direct dependency would compile the secret-key crate into Helix itself.
-# The patch line only redirects the HelixTest dependency off crates.io crypt4gh 0.4.1
-# to the shared SynapticFour/crypt4gh-rs revision; it adds no dependency to Helix.
-if grep -E '^crypt4gh\s*=' Cargo.toml | grep -v '^crypt4gh = { git = "https://github.com/SynapticFour/crypt4gh-rs", rev = "[0-9a-f]\{40\}" }$'; then
-  echo "Helix must not depend on the crypt4gh crate (secret-key path stays in HelixTest)" >&2
-  exit 1
-fi
-# The same line is only allowed under [patch.crates-io], not in a dependency table.
-if awk '/^\[/{sec=$0} /^crypt4gh[[:space:]]*=/ && sec!="[patch.crates-io]"{bad=1} END{exit !bad}' Cargo.toml; then
-  echo "crypt4gh may only appear in [patch.crates-io] in Helix Cargo.toml" >&2
+# Helix reads only the layout of a Crypt4GH header. Neither it nor HelixTest needs the crate.
+if grep -q '^name = "crypt4gh"$' Cargo.lock; then
+  echo "Helix must not depend on the crypt4gh crate, directly or through HelixTest" >&2
   exit 1
 fi
 grep -q "Possible causes" docs/DIAGNOSTICS.md
