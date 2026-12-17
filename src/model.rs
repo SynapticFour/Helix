@@ -23,7 +23,7 @@ pub const HELIXTEST_PIN: &str = "v0.1.3";
 
 /// Git commit CI should check out ([VERSIONS.lock](../../VERSIONS.lock) `HELIXTEST_SHA`).
 /// Not the tag. Not the executed checker. Executed identity is `crate::checker::executed_checker_id()`.
-pub const HELIXTEST_SHA: &str = "90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a";
+pub const HELIXTEST_SHA: &str = "f9659b62b2b063fb75d1797452b0532f9234e6a4";
 
 /// `helix --version` long text. Tag lineage is not the source SHA.
 /// Empty `HELIX_GIT_SHA` means `.git` was missing at compile (not a fabricated SHA).
@@ -35,7 +35,7 @@ pub const HELIX_LONG_VERSION: &str = concat!(
     env!("HELIX_GIT_SHA"),
     "\nHelixTest lineage: v0.1.3",
     "\nHelixTest source: ",
-    "90c8a1cbf5ecffd2cb2cdd320dccc84f90249b4a",
+    "f9659b62b2b063fb75d1797452b0532f9234e6a4",
     "\nChecker: helixtest-drs:",
     env!("HELIX_EXPECTED_CHECKER_SOURCE_SHA256"),
     "\nNot GA4GH certification. Not HELIOS."

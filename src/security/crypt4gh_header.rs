@@ -2,9 +2,8 @@
 //! Crypt4GH **protocol layout** checks. After the five HTTP Security Behavior
 //! Profile cases. Not encryption, not a key-management system, not “secure”.
 //!
-//! Helix does **not** implement X25519 or ChaCha20-Poly1305. HelixTest already
-//! uses the GA4GH `crypt4gh` crate for env-gated DRS rewrap/decrypt (needs a
-//! client **secret** key). Helix does not call that path.
+//! Helix does **not** implement X25519 or ChaCha20-Poly1305. Re-wrap and
+//! decryption need a client **secret** key; Ferrum checks them (`tools/ferrum-checks`).
 //!
 //! Private keys are never loaded or printed. `dummy-x25519.placeholder` is not read.
 

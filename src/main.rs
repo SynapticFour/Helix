@@ -699,7 +699,10 @@ async fn security_cmd(args: SecurityArgs) -> Result<()> {
         OutputFormat::Json => print_security_json(&outcome)?,
         OutputFormat::Text => print_security_text(&outcome),
     }
-    if outcome.has_failures() {
+    if !outcome.auth_was_checked() {
+        eprintln!("No token case ran (no HMAC test secret). This is not a pass.");
+    }
+    if !outcome.is_success() {
         std::process::exit(1);
     }
     Ok(())

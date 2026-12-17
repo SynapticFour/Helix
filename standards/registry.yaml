@@ -29,7 +29,7 @@ versions:
     schema_component: DrsObject
     fixture_catalog: helix-fixtures-v1
     catalog_id: "03ce38f690ed679ff967e636bb037e0ed4ebe42f2cbde62766921ad7eae96ac1"
-    binding_id: "daf220f2cf6c9c7af2ee2e0161f428752cb78d073f06dc3bc18e155930685e66"
+    binding_id: "27f84f5711fcdc2004c1c34f3fedd88527fd2dfeab562794d73cd9b7f000b0fd"
     coverage:
       schema: partial
       behavior: none

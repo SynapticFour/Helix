@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //! Limits for Helix-owned HTTP and local file reads.
 //!
-//! Not a WAF. HelixTest’s client is separate (redirects / gzip / unbounded body).
+//! Not a WAF. HelixTest’s client is separate and has wider limits.
 //! See docs/THREAT_MODEL.md.
 
 use anyhow::{bail, Context, Result};

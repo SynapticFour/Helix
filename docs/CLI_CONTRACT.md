@@ -252,7 +252,7 @@ These exist today. Their JSON is **not** `VerificationRun`. Changing them is a s
 
 ### `helix security <url>`
 
-Security Behavior Profile ([SECURITY_PROFILE.md](SECURITY_PROFILE.md)), then Crypt4GH protocol layout ([CRYPT4GH.md](CRYPT4GH.md)). Dummy HMAC (`test-fixtures/`, NICHT FÜR PRODUKTION). `--format json` is HelixTest `OverallReport`. Exit 0 if no executed `status: fail`; skip-only auth (no secret) is not a fail. Crypt4GH HTTP envelope (`HLX-AUTH-054`) skips when the body is not Crypt4GH. Text prints: Helix verifies selected security behavior; it is not a penetration test, security audit, or certification. Passing does not prove the implementation is secure. A Crypt4GH pass is not “secure”. Not HELIOS.
+Security Behavior Profile ([SECURITY_PROFILE.md](SECURITY_PROFILE.md)), then Crypt4GH protocol layout ([CRYPT4GH.md](CRYPT4GH.md)). Dummy HMAC (`test-fixtures/`, NICHT FÜR PRODUKTION). `--format json` is HelixTest `OverallReport`. Exit 0 only if the five token cases ran and nothing failed. If they were skipped (no secret), exit 1 and a line on stderr: skip is not a pass, as in `helix verify`. Crypt4GH HTTP envelope (`HLX-AUTH-054`) skips when the body is not Crypt4GH. Text prints: Helix verifies selected security behavior; it is not a penetration test, security audit, or certification. Passing does not prove the implementation is secure. A Crypt4GH pass is not “secure”. Not HELIOS.
 
 ### `helix bench --baseline <url> --candidate <url>`
 

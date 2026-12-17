@@ -23,7 +23,7 @@ async fn mount_tiny_workload(server: &MockServer, object_status: u16) {
         .await;
 }
 
-fn bench_json(baseline: &str, candidate: &str) -> Value {
+fn bench_json(baseline: &str, candidate: &str, threshold: &str) -> Value {
     let out = Command::cargo_bin("helix")
         .unwrap()
         .env("RUST_LOG", "error")
@@ -41,6 +41,8 @@ fn bench_json(baseline: &str, candidate: &str) -> Value {
             "0",
             "--repetitions",
             "2",
+            "--threshold",
+            threshold,
             "--format",
             "json",
         ])
@@ -56,7 +58,7 @@ async fn helix_bench_warns_on_errors_but_exits_zero() {
     mount_tiny_workload(&baseline, 200).await;
     mount_tiny_workload(&candidate, 500).await;
 
-    let v = bench_json(&baseline.uri(), &candidate.uri());
+    let v = bench_json(&baseline.uri(), &candidate.uri(), "10");
     assert_eq!(v["warning"], true);
     assert!(v["warnings"]
         .as_array()
@@ -96,7 +98,9 @@ async fn helix_bench_quiet_when_both_sides_succeed() {
     mount_tiny_workload(&a, 200).await;
     mount_tiny_workload(&b, 200).await;
 
-    let v = bench_json(&a.uri(), &b.uri());
+    // Two local servers differ by more than 10 % on a busy machine. This test is about errors,
+    // so no latency may count as slower.
+    let v = bench_json(&a.uri(), &b.uri(), "1e9");
     assert_eq!(v["warning"], false);
     assert_eq!(v["analysis"]["measurement"], true);
     assert_eq!(v["analysis"]["warning"], false);

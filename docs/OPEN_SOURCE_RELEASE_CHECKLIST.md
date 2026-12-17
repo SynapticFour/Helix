@@ -2,6 +2,8 @@
 
 **Date:** 2026-09-04 (snapshot). Follow-up stranger-facing audit: [PUBLIC_READINESS_AUDIT.md](PUBLIC_READINESS_AUDIT.md) (2026-09-05). Do not treat this checklist as the current README claim set.
 
+**Overtaken since (2026-12-17):** `publish = false` is set, `NOTICE` exists, `cargo deny` runs in CI ([deny.toml](../deny.toml)), Dependency Review can fail a PR, the CI token is read-only, the HelixTest pin is read from `VERSIONS.lock`, and `require-helixtest.sh` fails on a wrong commit. Where the text below says otherwise, it describes 4 September. Still missing: `CODE_OF_CONDUCT.md`, issue and PR templates, a release workflow.
+
 **Scope:** `SynapticFour/Helix` working tree as reviewed (VERIFY CLI around HelixTest).
 **This document is a report.** It is not a release, a tag, a GitHub Release, a crates.io publish, or a public announcement.
 

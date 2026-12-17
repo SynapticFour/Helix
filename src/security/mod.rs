@@ -3,8 +3,8 @@
 //! endpoints, then Crypt4GH protocol-layout checks (not encryption).
 //!
 //! Builds on ga4gh-infra / Ferrum as **targets**, not as libraries. Not HELIOS.
-//! HelixTest already has HMAC JWT fixtures and env-gated Crypt4GH HTTP (secret keys).
-//! Helix does not call that Crypt4GH HTTP path. Passing does not prove the
+//! HelixTest already has HMAC JWT fixtures. Crypt4GH re-wrap with secret keys is checked by
+//! Ferrum (`tools/ferrum-checks`), not here. Passing does not prove the
 //! implementation is secure.
 
 mod crypt4gh_header;
@@ -50,6 +50,17 @@ impl SecurityOutcome {
             .iter()
             .chain(self.crypt4gh.tests.iter())
             .any(|t| t.status == TestStatus::Fail)
+    }
+
+    /// Whether at least one of the five token cases ran. Without it the profile says nothing
+    /// about the target: the Crypt4GH layout cases pass on built-in files.
+    pub fn auth_was_checked(&self) -> bool {
+        self.auth.tests.iter().any(|t| t.status != TestStatus::Skip)
+    }
+
+    /// Skip is never a pass: nothing failed, and the token cases ran.
+    pub fn is_success(&self) -> bool {
+        !self.has_failures() && self.auth_was_checked()
     }
 
     pub fn auth_status(&self, name: &str) -> Option<TestStatus> {
@@ -133,7 +144,7 @@ mod tests {
     #[tokio::test]
     async fn fail_closed_mock_passes_all_five_http_cases() {
         let out = run(VerifierPolicy::fail_closed()).await;
-        assert!(!out.has_failures(), "{:?}", out.auth.tests);
+        assert!(out.is_success(), "{:?}", out.auth.tests);
         assert_eq!(names(&out), AUTH_CASE_NAMES);
         for t in &out.auth.tests {
             assert_eq!(t.status, TestStatus::Pass, "{}", t.name);
@@ -159,6 +170,7 @@ mod tests {
             .await
             .expect("security");
         assert!(!out.has_failures());
+        assert!(!out.is_success(), "nothing was checked on the target");
         assert!(out.auth.tests.iter().all(|t| t.status == TestStatus::Skip));
         assert_eq!(out.auth.tests.len(), 5);
         assert_eq!(out.crypt4gh.tests[0].status, TestStatus::Pass);

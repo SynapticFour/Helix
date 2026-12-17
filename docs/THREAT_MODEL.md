@@ -48,7 +48,7 @@ Helix is **not** an open proxy. An untrusted third party cannot ask Helix to fet
 | Client | Used by | Timeouts | Redirects | Body cap | Compression |
 |--------|---------|----------|-----------|----------|-------------|
 | `http_safety::http_client` | Discovery, `helix security` HTTP, Crypt4GH HTTP envelope probe, `helix bench` | 5s request / 3s connect | **None** (`Policy::none()`) | **2 MiB** | gzip/brotli **off** (`reqwest` `default-features = false`) |
-| HelixTest `HttpClient` | `helix verify` DRS/WES checks via adapter | 30s / 5s connect (HelixTest). Helix wraps the adapter: **600s DRS / 1800s WES** wall clock | **Follows** (reqwest default) | Unbounded | Workspace reqwest **default features** (gzip likely on) |
+| HelixTest `HttpClient` | `helix verify` DRS/WES checks via adapter | 30s / 5s connect (HelixTest). Helix wraps the adapter: **600s DRS / 1800s WES** wall clock | API requests: **same scheme, host and port**, or http to https on one host. Files behind an `access_url`: **any host**, at most 5 | API answers **16 MiB**, files **2 MiB** (DRS checksum) | gzip/brotli **off** (not among its reqwest features) |
 
 Helix-owned probes do not follow `Location`. A 302 is **not** 2xx/401/403, so discovery will not treat a redirect as DETECTED. That is a deliberate SSRF mitigator for Helix-owned GETs. It can miss a target that only answers after a redirect; operators should point at the real origin.
 
@@ -68,13 +68,13 @@ Not in scope: IP allowlists, blocking `169.254.169.254`, DNS pinning.
 
 ### SSRF (HelixTest / DRS `access_url`) — accepted residual
 
-HelixTest DRS checksum / bytes checks may **GET `access_url` advertised by the target**. A malicious `DrsObject` can point that client at cloud metadata or an internal HTTP service. Redirects may be followed. Helix documents this; it does not rewrite HelixTest in this repo. Operators must not point `helix verify` at an untrusted DRS if that fetch is unacceptable.
+HelixTest DRS checksum / bytes checks may **GET `access_url` advertised by the target**. A malicious `DrsObject` can point that client at cloud metadata or an internal HTTP service, and redirects of these files are followed, because object storage needs it. Helix documents this. Operators must not point `helix verify` at an untrusted DRS if that fetch is unacceptable.
 
 ### Redirects
 
 Helix-owned: no follow. 301/302/307/308 are not DETECTED.
 
-HelixTest: may follow. Residual.
+HelixTest: an API request does not leave the target. The check fails with the 3xx status, so the answer of another server cannot make it pass. Files behind an `access_url` may redirect anywhere. Residual.
 
 ### URL parsing
 
@@ -133,7 +133,7 @@ Helix does not grow a pentest mode for Actions.
 | Decompression | gzip/brotli features off — no gzip-bomb on this client |
 | JSON snapshots | service-info `id`/`name`/`version`/`type.*` only; each capped (`MAX_UNTRUSTED_SHORT_CHARS`); ANSI/C0 stripped. Extra keys (`next_page_token`, pagination `Link`) are **not** followed or copied |
 
-HelixTest responses remain unbounded **per request** (residual). Helix still bounds the adapter with a wall clock (600s DRS / 1800s WES). Compare JSON is capped so a huge artifact cannot OOM the compare process as easily.
+HelixTest reads at most 16 MiB of an API answer. Helix also bounds the adapter with a wall clock (600s DRS / 1800s WES). Compare JSON is capped so a huge artifact cannot OOM the compare process as easily.
 
 ### Terminal, logs, JSON, HTML, shell
 
@@ -173,7 +173,7 @@ Operator-chosen `http://127.0.0.1` is **in scope** (Ferrum, mocks). Helix will n
 
 ## Residual risks (honest)
 
-- HelixTest `HttpClient`: redirects, gzip, unbounded body, DRS `access_url` fetch, debug body prefix. Helix does not rewrite HelixTest (D1).
+- HelixTest `HttpClient`: DRS `access_url` fetch with redirects to any host, debug body prefix. Changes belong into HelixTest, followed by a new pin here (D1).
 - DNS rebinding.
 - Operator or workflow points Helix at an internal URL on purpose (that is the job).
 - Redaction may miss exotic encodings (`Authorization` split across fields, Unicode lookalikes).
