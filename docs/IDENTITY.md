@@ -22,7 +22,7 @@ Anyone implementing or buying a GA4GH API — including Ferrum, including compet
 
 ## Ferrum honesty
 
-Ferrum is BUSL-1.1, on-premise, Rust, tested. It has **no** real clinical pilot deployment with German hospital data-integration centres (DIZ) or the genomDE programme. Do not write “production deployment” copy for Ferrum or Helix. Demos and CI ≠ pilot ≠ production. HelixTest / Helix results are not GA4GH certification.
+Ferrum is Apache-2.0 (since v0.3.11), on-premise, Rust, tested. It has **no** real clinical pilot deployment with German hospital data-integration centres (DIZ) or the genomDE programme. Do not write “production deployment” copy for Ferrum or Helix. Demos and CI ≠ pilot ≠ production. HelixTest / Helix results are not GA4GH certification.
 
 ## Standalone (today)
 

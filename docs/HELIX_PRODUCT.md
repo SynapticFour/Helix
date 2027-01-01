@@ -249,7 +249,7 @@ This is **not** an unfinished Helix feature in progress. It is deliberately clos
 | **Helix** | Technical verification of a running implementation. This product. |
 | **HelixTest** | Existing check engine Helix wraps. Separate repository. |
 | **HELIOS** | Durable, signed reproducibility and audit evidence (RO-Crate, PDF). Not this binary. |
-| **Ferrum** | Reference GA4GH runtime / implementation (BUSL-1.1). Optional live target. Not a Helix dependency. No clinical pilot. |
+| **Ferrum** | Reference GA4GH runtime / implementation (Apache-2.0). Optional live target. Not a Helix dependency. No clinical pilot. |
 | **Solum** | Clinical-data compliance layer (policy, consent, interchange). Separate product. Helix does not implement it. |
 
 Helix answers *whether* a running system behaves on a documented contract. HELIOS answers *what* ran and *how* to reproduce a pipeline. Split: [HELIX_VS_HELIOS.md](HELIX_VS_HELIOS.md). Portfolio map: [ECOSYSTEM.md](ECOSYSTEM.md).

@@ -13,7 +13,7 @@ Helix runs the same documented DRS and WES checks against any HTTP origin that i
 - Not a server. It does not start Ferrum or any stack.
 - Not HELIOS. No signed trails, RO-Crate, PDF, or reproducibility envelope (`helios-audit` is a different repo). Independent **technical** reproduction of Helix fixture results: [INDEPENDENT_VERIFICATION.md](INDEPENDENT_VERIFICATION.md) (not bit-for-bit JSON files).
 - Not GA4GH certification. Green prove / green verify is a technical signal. Inspect pins and JSON rather than trusting the authors ([TRUST.md](TRUST.md)).
-- Not a Ferrum production or clinical-pilot claim. Ferrum is a **reference target** (BUSL-1.1, on-prem). There is no clinical deployment with German hospital data-integration centres (DIZ) or the genomDE programme. Demos and CI ≠ production.
+- Not a Ferrum production or clinical-pilot claim. Ferrum is a **reference target** (Apache-2.0, on-prem). There is no clinical deployment with German hospital data-integration centres (DIZ) or the genomDE programme. Demos and CI ≠ production.
 - Not a pentest product. `helix security` is selected dummy-HMAC behaviour checks.
 
 ## How to run it

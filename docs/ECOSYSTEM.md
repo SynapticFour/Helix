@@ -13,9 +13,9 @@ The **tagged** CLI Ferrum pins is still [HelixTest](https://github.com/SynapticF
 | Ambassador (this) | **Helix** | VERIFY brand around HelixTest (`helix verify`) | Apache-2.0 |
 | Ambassador | [HelixTest](https://github.com/SynapticFour/HelixTest) | Conformance CLI (`helixtest`) | Apache-2.0 |
 | Ambassador | [HELIOS](https://github.com/SynapticFour/HELIOS) | Pipeline audit evidence | Apache-2.0 |
-| Product | [Ferrum](https://github.com/SynapticFour/Ferrum) | GA4GH data/compute | BUSL-1.1 |
+| Product | [Ferrum](https://github.com/SynapticFour/Ferrum) | GA4GH data/compute | Apache-2.0 |
 | Product | [ga4gh-infra](https://github.com/SynapticFour/ga4gh-infra) | Identity plane | Apache-2.0 |
-| With Ferrum | [Ferrum-Lab-Kit](https://github.com/SynapticFour/Ferrum-Lab-Kit) | Subset install | BUSL-1.1 |
+| With Ferrum | [Ferrum-Lab-Kit](https://github.com/SynapticFour/Ferrum-Lab-Kit) | Subset install | Apache-2.0 |
 | Proof | [Ferrum-GA4GH-Demo](https://github.com/SynapticFour/Ferrum-GA4GH-Demo) | Local `./run` smoke | Apache-2.0 |
 
 ## Ownership boundaries
