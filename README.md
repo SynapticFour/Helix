@@ -36,9 +36,11 @@ Do not take this page on trust. Inspect pins, tests, and recorded JSON: [docs/TR
 
 ## Quick start
 
-Prerequisites: Rust 1.91.1, and a sibling [HelixTest](https://github.com/SynapticFour/HelixTest) git checkout at `HELIXTEST_SHA` in [VERSIONS.lock](VERSIONS.lock).
+Prerequisites: Rust 1.91.1. The first two commands put [HelixTest](https://github.com/SynapticFour/HelixTest) next to this checkout, at `HELIXTEST_SHA` in [VERSIONS.lock](VERSIONS.lock).
 
 ```bash
+git clone https://github.com/SynapticFour/HelixTest.git ../HelixTest
+git -C ../HelixTest checkout "$(grep '^HELIXTEST_SHA=' VERSIONS.lock | cut -d= -f2)"
 make fetch
 make prove
 make verify-drs
@@ -46,7 +48,7 @@ make verify-drs
 
 You should see the line `Helix prove OK (in-process fixtures; not Ferrum, not certification).`
 
-`make fetch` needs a network. `make prove` and `make verify-drs` then run offline against in-process fixtures. The clone and pin commands are in [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
+`make fetch` needs a network. `make prove` and `make verify-drs` then run offline against in-process fixtures. More: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 Against an origin you started, for example [Ferrum](https://github.com/SynapticFour/Ferrum) after `make up` there:
 
